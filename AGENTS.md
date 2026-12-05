@@ -4,7 +4,7 @@ A TypeScript library and guide for running several apps on one Stripe or Resend 
 
 ## Layout
 
-- `src/stripe.ts`, `src/resend.ts`: tagging, classification, signature checks and guards.
+- `src/stripe.ts`, `src/resend.ts`: tagging, classification, signature checks, and guards.
 - `src/registry.ts`: the registry type and its checks.
 - `src/common.ts`: shared types and HMAC helpers.
 - `test/`: Vitest. Payloads are signed with the real `stripe` and `svix` packages.
@@ -16,7 +16,7 @@ A TypeScript library and guide for running several apps on one Stripe or Resend 
 
 ## Rules
 
-- Use fictional apps and example domains only (`fernbank`, `tidepool`, `lanternworks`, `.example`). Never add a real project name, account, ID, domain or key. Run `gitleaks detect --source .` before pushing.
+- Use fictional apps and example domains only (`fernbank`, `tidepool`, `lanternworks`, `.example`). Never add a real project name, account, ID, domain, or key. Run `gitleaks detect --source .` before pushing.
 - `src/` has no runtime dependencies and imports no Node modules. It uses Web Crypto so it runs on edge runtimes. `stripe` and `svix` are for tests only.
 - Guards verify, then parse, then classify, in that order. Never reorder this.
 - A foreign result never carries the event payload, and an untagged one holds it only behind the non-enumerable `claim()`.
