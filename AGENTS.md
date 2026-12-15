@@ -2,18 +2,6 @@
 
 A TypeScript library and guide for running several apps on one Stripe or Resend account. Start with `README.md`, then `docs/failure-modes.md`.
 
-## Layout
-
-- `src/stripe.ts`, `src/resend.ts`: tagging, classification, signature checks, and guards.
-- `src/registry.ts`: the registry type and its checks.
-- `src/common.ts`: shared types and HMAC helpers.
-- `test/`: Vitest. Payloads are signed with the real `stripe` and `svix` packages.
-- `examples/registry.example.json`: the sample registry.
-
-## Commands
-
-- `npm ci`, `npm test`, `npm run typecheck`, `npm run build`.
-
 ## Rules
 
 - Use fictional apps and example domains only (`fernbank`, `tidepool`, `lanternworks`, `.example`). Never add a real project name, account, ID, domain, or key. Run `gitleaks detect --source .` before pushing.
